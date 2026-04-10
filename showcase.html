@@ -9,6 +9,9 @@
 </head>
 <body class="no-transition">
 
+  <!-- Scrollspy progress bar -->
+  <div class="scrollspy-progress" id="scrollspy-progress"></div>
+
   <!-- Anti-FOUC theme load -->
   <script>
     const s = localStorage.getItem('theme');
@@ -55,6 +58,8 @@
           <a href="#buttons"     class="active"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="2"/></svg>Buttons</a>
           <a href="#alerts">     <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Alerts</a>
           <a href="#cards">      <svg class="nav-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><line x1="2" y1="9" x2="22" y2="9"/></svg>Cards</a>
+          <a href="#forms">      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Forms</a>
+          <a href="#tables">     <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>Tables</a>
           <a href="#badges">     <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M12 13l-3 8 3-2 3 2z"/></svg>Badges</a>
           <a href="#modals">     <svg class="nav-icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/></svg>Modals</a>
           <a href="#navs">       <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h12"/></svg>Navs & Tabs</a>
@@ -271,10 +276,11 @@
            CARDS
       ======================== -->
       <section id="cards" class="glass p-4 mb-4">
-        <h2 class="fs-lg fw-bold mb-1">Cards</h2>
+        <h2 class="fs-lg fw-bold mb-1">Cards &amp; Grids</h2>
         <p class="text-muted mb-4">Import <code>components/card.css</code></p>
 
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+        <h5 class="fw-semibold mt-4 mb-3">Auto-Fill Grid (.card-grid-auto-md)</h5>
+        <div class="card-grid card-grid-auto-md">
           <div class="card card-hover">
             <div class="card-header">
               <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#a855f7);flex-shrink:0;"></div>
@@ -320,6 +326,91 @@
             </div>
           </div>
         </div>
+
+        <h5 class="fw-semibold mt-5 mb-3">Fixed Columns Grid (.card-grid-3)</h5>
+        <div class="card-grid card-grid-3 card-grid-gap-sm mb-2">
+          <div class="card card-hover"><div class="card-body py-4 text-center">Item 1</div></div>
+          <div class="card card-hover"><div class="card-body py-4 text-center">Item 2</div></div>
+          <div class="card card-hover"><div class="card-body py-4 text-center">Item 3</div></div>
+          <div class="card card-hover"><div class="card-body py-4 text-center">Item 4</div></div>
+          <div class="card card-hover"><div class="card-body py-4 text-center">Item 5</div></div>
+          <div class="card card-hover"><div class="card-body py-4 text-center">Item 6</div></div>
+        </div>
+      </section>
+
+      <!-- =====================
+           FORMS
+      ======================== -->
+      <section id="forms" class="glass p-4 mb-4">
+        <h2 class="fs-lg fw-bold mb-1">Forms</h2>
+        <p class="text-muted mb-4">Import <code>components/forms.css</code></p>
+
+        <div class="card-grid card-grid-auto-md mb-4">
+          <div class="card card-hover">
+            <div class="card-header"><h5 class="card-title m-0">Basic Inputs</h5></div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">Email address</label>
+                <input type="email" class="form-control" placeholder="name@example.com">
+                <span class="form-text">We'll never share your email with anyone else.</span>
+              </div>
+              <div class="form-group mt-3">
+                <label class="form-label">Select Menu</label>
+                <select class="form-control">
+                  <option>Open this select menu</option>
+                  <option value="1">One</option>
+                  <option value="2">Two</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-hover">
+            <div class="card-header"><h5 class="card-title m-0">Checks &amp; Switches</h5></div>
+            <div class="card-body vstack gap-3">
+              <div>
+                <label class="form-check mb-2">
+                  <input type="checkbox" class="form-check-input" checked>
+                  <span>Default checkbox</span>
+                </label>
+                <label class="form-check">
+                  <input type="radio" name="radios" class="form-check-input" checked>
+                  <span>Radio button</span>
+                </label>
+              </div>
+              <hr class="m-0">
+              <div>
+                <label class="form-switch mb-2">
+                  <input type="checkbox" class="form-switch-input" checked>
+                  <span>Checked switch</span>
+                </label>
+                <label class="form-switch">
+                  <input type="checkbox" class="form-switch-input">
+                  <span>Unchecked switch</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <h5 class="fw-semibold mt-4 mb-3">Input Groups</h5>
+        <div class="card-grid card-grid-2">
+          <div class="form-group mb-0">
+            <label class="form-label">Search (Icon Left)</label>
+            <div class="input-group">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="form-control" placeholder="Search...">
+            </div>
+          </div>
+          
+          <div class="form-group mb-0">
+            <label class="form-label">Username (Icon Right)</label>
+            <div class="input-group input-group-end">
+              <input type="text" class="form-control" placeholder="Recipient's username">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+          </div>
+        </div>
       </section>
 
 
@@ -327,8 +418,28 @@
            NAVS & TABS
       ======================== -->
       <section id="navs" class="glass p-4 mb-4">
-        <h2 class="fs-lg fw-bold mb-1">Navs & Tabs</h2>
-        <p class="text-muted mb-4">Import <code>components/navs-tabs.css</code></p>
+        <h2 class="fs-lg fw-bold mb-1">Navs, Tabs & Navbar</h2>
+        <p class="text-muted mb-4">Import <code>components/navs-tabs.css</code> and <code>components/navbar.css</code></p>
+
+        <h5 class="fw-semibold mb-2">Navbar (Glass)</h5>
+        <nav class="navbar navbar-glass mb-4" style="border-radius:12px; z-index:10; position:relative;">
+          <a href="#" class="navbar-brand">
+            <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="16" fill="rgba(99,102,241,0.2)"/><circle cx="16" cy="16" r="8" fill="none" stroke="#818cf8" stroke-width="2"/></svg>
+            Brand
+          </a>
+          <button class="navbar-toggle" onclick="this.classList.toggle('open'); document.getElementById('demo-collapse').classList.toggle('open');">
+            <span class="navbar-toggle-bar"></span><span class="navbar-toggle-bar"></span><span class="navbar-toggle-bar"></span>
+          </button>
+          <div class="navbar-collapse" id="demo-collapse">
+            <ul class="navbar-nav navbar-underline">
+              <li class="navbar-item"><a href="#" class="navbar-link active">Home</a></li>
+              <li class="navbar-item"><a href="#" class="navbar-link">Products</a></li>
+            </ul>
+            <div class="navbar-end">
+              <button class="btn btn-primary btn-sm">Sign In</button>
+            </div>
+          </div>
+        </nav>
 
         <h5 class="fw-semibold mb-2">Pills</h5>
         <ul class="nav nav-pills mb-3" id="pill-nav">
@@ -405,6 +516,13 @@
               <div class="accordion-body">Yes! All components use CSS custom properties synced with a <code>[data-theme="dark"]</code> attribute. Set it on the root &lt;body&gt; and every component adapts instantly — including the theme transition animation.</div>
             </div>
           </div>
+        </div>
+
+        <hr class="my-5">
+        <h5 class="fw-semibold mb-3">Standalone Collapse</h5>
+        <button class="btn btn-outline-primary mb-3" onclick="document.getElementById('collapseExample').classList.toggle('show')">Toggle Content</button>
+        <div class="collapse" id="collapseExample">
+          <div class="card"><div class="card-body text-muted">This is standalone collapsible content inside a card body! It uses <code>components/collapse.css</code> and works independently of the accordion group structure.</div></div>
         </div>
       </section>
 
@@ -500,7 +618,7 @@
         <h2 class="fs-lg fw-bold mb-1">List Group</h2>
         <p class="text-muted mb-4">Import <code>components/list-group.css</code></p>
 
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem; flex-wrap:wrap;">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem;">
           <div>
             <h5 class="fw-semibold mb-2">Default</h5>
             <ul class="list-group">
@@ -523,6 +641,47 @@
         </div>
       </section>
 
+
+      <!-- =====================
+           TABLES
+      ======================== -->
+      <section id="tables" class="glass p-4 mb-4">
+        <h2 class="fs-lg fw-bold mb-1">Tables</h2>
+        <p class="text-muted mb-4">Import <code>components/table.css</code></p>
+
+        <div class="table-responsive">
+          <table class="table table-glass table-hover">
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Status</th>
+                <th>Method</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semibold">INV001</td>
+                <td><span class="badge badge-success badge-pill">Paid</span></td>
+                <td>Credit Card</td>
+                <td>$250.00</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">INV002</td>
+                <td><span class="badge badge-warning badge-pill">Pending</span></td>
+                <td>PayPal</td>
+                <td>$150.00</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">INV003</td>
+                <td><span class="badge badge-danger badge-pill">Unpaid</span></td>
+                <td>Bank Transfer</td>
+                <td>$350.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <!-- =====================
            PAGINATION
@@ -620,6 +779,7 @@
           <button class="btn btn-primary" onclick="openModal('modal-default')">Default Modal</button>
           <button class="btn btn-secondary" onclick="openModal('modal-sm')">Small Modal</button>
           <button class="btn btn-outline-primary" onclick="openModal('modal-lg')">Large Modal</button>
+          <button class="btn btn-outline-secondary" onclick="openModal('modal-fs')">Fullscreen Modal</button>
         </div>
       </section>
 
@@ -688,6 +848,27 @@
 
         <hr class="my-4">
 
+        <h5 class="fw-semibold mb-2 mt-4">Popovers</h5>
+        <div class="hstack gap-3 flex-wrap mb-4" style="position:relative; z-index:4;">
+          <div class="popover-trigger">
+            <button class="btn btn-primary" onclick="togglePopover('pop1')">Top Popover</button>
+            <div id="pop1" class="popover popover-top">
+              <div class="popover-arrow"></div>
+              <div class="popover-header">Popover Title</div>
+              <div class="popover-body">Some amazing content goes here.</div>
+            </div>
+          </div>
+          <div class="popover-trigger">
+            <button class="btn btn-secondary" onclick="togglePopover('pop2')">Bottom Popover</button>
+            <div id="pop2" class="popover popover-bottom">
+              <div class="popover-arrow"></div>
+              <div class="popover-body">Just body content here, without any header.</div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
         <h5 class="fw-semibold mb-2">Tooltips (CSS-only via data-tooltip)</h5>
         <div class="hstack gap-3 flex-wrap" style="overflow:visible; padding-bottom:2.5rem;">
           <button class="btn btn-secondary" data-tooltip="This is a tooltip!">Hover me</button>
@@ -702,24 +883,21 @@
         <hr class="my-4">
 
         <h5 class="fw-semibold mb-2">Carousel</h5>
-        <div class="carousel" id="myCarousel" style="max-width:600px; overflow:visible; position:relative;">
-          <div style="border-radius:14px; overflow:hidden; position:relative;">
-            <div class="carousel-inner" id="carousel-inner">
-              <div class="carousel-item" style="height:220px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:700;">Slide 1</div>
-              <div class="carousel-item" style="height:220px;background:linear-gradient(135deg,#f093fb,#f5576c);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:700;">Slide 2</div>
-              <div class="carousel-item" style="height:220px;background:linear-gradient(135deg,#4facfe,#00f2fe);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:700;">Slide 3</div>
-            </div>
-            <!-- Controls sit outside the overflow:hidden inner wrapper so they aren't clipped -->
+        <div class="carousel" id="myCarousel" style="max-width:600px;">
+          <div class="carousel-inner" id="carousel-inner">
+            <div class="carousel-item" style="height:220px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:700;">Slide 1</div>
+            <div class="carousel-item" style="height:220px;background:linear-gradient(135deg,#f093fb,#f5576c);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:700;">Slide 2</div>
+            <div class="carousel-item" style="height:220px;background:linear-gradient(135deg,#4facfe,#00f2fe);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:700;">Slide 3</div>
           </div>
-          <div class="carousel-controls" style="position:absolute; top:50%; transform:translateY(-50%); width:100%; display:flex; justify-content:space-between; padding:0 0.75rem; pointer-events:none; z-index:10;">
-            <button class="carousel-btn" onclick="moveCarousel(-1)" style="pointer-events:auto;">
+          <div class="carousel-controls">
+            <button class="carousel-btn" onclick="moveCarousel(-1)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <button class="carousel-btn" onclick="moveCarousel(1)" style="pointer-events:auto;">
+            <button class="carousel-btn" onclick="moveCarousel(1)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
-          <div class="carousel-indicators" id="carousel-indicators" style="position:relative; padding:0.6rem 0;">
+          <div class="carousel-indicators" id="carousel-indicators">
             <button class="carousel-indicator active" onclick="goToSlide(0)"></button>
             <button class="carousel-indicator" onclick="goToSlide(1)"></button>
             <button class="carousel-indicator" onclick="goToSlide(2)"></button>
@@ -735,7 +913,7 @@
         <h2 class="fs-lg fw-bold mb-1">Helpers & Utilities</h2>
         <p class="text-muted mb-4">Import <code>components/helpers.css</code></p>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1.5rem;">
 
           <div>
             <h5 class="fw-semibold mb-2">Stacks</h5>
@@ -921,12 +1099,23 @@
       document.body.style.overflow = '';
     }
 
-    /* ---- Close dropdowns on outside click ---- */
+    /* ---- Close dropdowns & popovers on outside click ---- */
     document.addEventListener('click', e => {
       if (!e.target.closest('.dropdown')) {
         document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
       }
+      if (!e.target.closest('.popover-trigger')) {
+        document.querySelectorAll('.popover.show').forEach(p => p.classList.remove('show'));
+      }
     });
+
+    /* ---- Popovers ---- */
+    function togglePopover(id) {
+       document.querySelectorAll('.popover').forEach(p => {
+         if(p.id !== id) p.classList.remove('show');
+       });
+       document.getElementById(id).classList.toggle('show');
+    }
 
     /* ---- Carousel ---- */
     let carouselIndex = 0;
@@ -985,8 +1174,9 @@
       }, duration);
     }
 
-    /* ---- Sidebar active link on scroll ---- */
+    /* ---- Sidebar active link & Scrollspy progress ---- */
     const sectionLinks = document.querySelectorAll('.sidebar-links a[href^="#"]');
+    const scrollProgress = document.getElementById('scrollspy-progress');
     window.addEventListener('scroll', () => {
       let current = '';
       document.querySelectorAll('section[id]').forEach(sec => {
@@ -995,6 +1185,11 @@
       sectionLinks.forEach(link => {
         link.classList.toggle('active', link.getAttribute('href') === '#' + current);
       });
+      if (scrollProgress) {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        scrollProgress.style.width = (winScroll / height) * 100 + "%";
+      }
     }, { passive: true });
   </script>
 
@@ -1065,6 +1260,30 @@
         </div>
         <div class="modal-footer">
           <button class="btn btn-secondary" onclick="closeModal('modal-lg')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Modal -->
+  <div class="modal-backdrop" id="modal-fs-backdrop" onclick="closeModal('modal-fs')"></div>
+  <div class="modal modal-fullscreen" id="modal-fs" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Fullscreen Modal</h5>
+          <button class="btn-close" onclick="closeModal('modal-fs')" aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>This modal spans the entire height and width of the browser viewport.</p>
+          <div style="height: 1200px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px dashed var(--glass-border); margin-top: 1rem;">
+            <p class="text-muted">Extensive scrollable content area</p>
+          </div>
+        </div>
+        <div class="modal-footer" style="padding-bottom: max(1rem, env(safe-area-inset-bottom));">
+          <button class="btn btn-secondary btn-lg" onclick="closeModal('modal-fs')" style="width:100%;">Close Modal</button>
         </div>
       </div>
     </div>

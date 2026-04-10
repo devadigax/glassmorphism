@@ -59,6 +59,8 @@
 @import url('./components/spinners.css');
 @import url('./components/toasts.css');
 @import url('./components/tooltips.css');
+@import url('./components/table.css');
+@import url('./components/forms.css');
 @import url('./components/helpers.css');
 
 
@@ -388,60 +390,6 @@ img { max-width: 100%; height: auto; }
   .sidebar.active { transform: translateX(0); }
 }
 
-/* --- Forms --- */
-.form-group { margin-bottom: 0.75rem; }
-
-.form-label {
-  display: block; margin-bottom: 0.5rem;
-  font-weight: 500; font-size: 0.875rem; color: var(--text-color);
-}
-
-.form-control {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(200, 200, 220, 0.3);
-  color: var(--text-color);
-  padding: 0.65rem 1rem; border-radius: 8px;
-  font-family: inherit; font-size: 0.9rem;
-  transition: var(--transition);
-}
-
-.form-control:focus {
-  outline: none;
-  border-color: var(--accent);
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 0 3px rgba(99,102,241,0.18);
-}
-
-.form-control::placeholder { color: var(--text-muted); opacity: 0.7; }
-.form-control option { background: var(--bg-color); color: var(--text-color); }
-
-.form-text { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem; display: block; }
-
-.form-check {
-  display: flex; align-items: center;
-  gap: 0.5rem; cursor: pointer;
-}
-
-.form-check-input {
-  accent-color: var(--accent);
-  width: 16px; height: 16px; cursor: pointer;
-}
-
-.input-group { position: relative; }
-
-.input-group .input-icon {
-  position: absolute; left: 12px; top: 50%;
-  transform: translateY(-50%); color: var(--text-muted);
-  pointer-events: none; transition: color 0.2s;
-  width: 18px; height: 18px;
-}
-
-.input-group .form-control { padding-left: 42px; }
-.input-group:focus-within .input-icon { color: var(--accent); }
-
-.input-group-end .input-icon { left: auto; right: 12px; }
-.input-group-end .form-control { padding-left: 1rem; padding-right: 42px; }
 
 /* --- Page & Section Layout --- */
 .page-header {

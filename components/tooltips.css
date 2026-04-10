@@ -117,6 +117,7 @@
 [data-tooltip] {
   position: relative;
   cursor: default;
+  overflow: visible !important;
 }
 
 [data-tooltip]::after {

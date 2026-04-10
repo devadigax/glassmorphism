@@ -296,6 +296,24 @@
 .text-center { text-align: center !important; }
 .text-end    { text-align: right !important; }
 
+/* ---- Text Decoration & Transformation ---- */
+.text-decoration-none   { text-decoration: none !important; }
+.text-decoration-underline { text-decoration: underline !important; }
+.text-decoration-line-through { text-decoration: line-through !important; }
+
+.text-lowercase  { text-transform: lowercase !important; }
+.text-uppercase  { text-transform: uppercase !important; }
+.text-capitalize { text-transform: capitalize !important; }
+
+/* ---- Text Wrap & Break ---- */
+.text-wrap   { white-space: normal !important; }
+.text-nowrap { white-space: nowrap !important; }
+.text-break  { word-wrap: break-word !important; word-break: break-word !important; }
+
+/* ---- Font Style ---- */
+.fst-italic { font-style: italic !important; }
+.fst-normal { font-style: normal !important; }
+
 /* ---- Font Weight ---- */
 .fw-light    { font-weight: 300 !important; }
 .fw-normal   { font-weight: 400 !important; }
